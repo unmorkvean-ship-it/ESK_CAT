@@ -1,12 +1,12 @@
 """
-ESK C.A.T  v1.0  —  Cyber Analysis Toolkit
+ESK C.A.T  v1.0  Cyber Analysis Toolkit
 English School of Kyrenia  |  Term Project
 
-BACKEND FEATURES:
-  ✓ Password Shield  — entropy scoring, pattern detection,
+backend features:
+  Password Shield  entropy scoring, pattern detection,
                         HIBP k-anonymity breach check (live API)
-  ✓ Phishing Scan    — 15-point heuristic engine + live HTTP probe
-  ✓ Data Vault       — AES-256-GCM encryption, PBKDF2-HMAC-SHA256
+  Phishing Scan     15-point heuristic engine + live HTTP probe
+  Data Vault        AES-256-GCM encryption, PBKDF2-HMAC-SHA256
                         key derivation, master-password lock/unlock,
                         persistent encrypted vault file, copy & delete
 
@@ -15,9 +15,7 @@ DEPENDENCIES (install once):
     (requests not required — stdlib urllib is used for HIBP + HTTP)
 """
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  STDLIB IMPORTS
-# ─────────────────────────────────────────────────────────────────────────────
+#  stdlib imports
 import cryptography
 import tkinter as tk
 from tkinter import messagebox, simpledialog
@@ -36,9 +34,7 @@ import urllib.error
 from datetime import datetime
 from pathlib import Path
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  OPTIONAL — cryptography (AES-256-GCM vault)
-# ─────────────────────────────────────────────────────────────────────────────
+#cryptography (AES-256-GCM vault)
 try:
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -47,9 +43,8 @@ try:
 except ImportError:
     CRYPTO_OK = False
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  COLOUR PALETTE  &  FONTS
-# ─────────────────────────────────────────────────────────────────────────────
+
+#  colour palete
 BG_DEEP      = "#0a0f0a"
 BG_PANEL     = "#0d1a0d"
 BG_CARD      = "#111f11"
@@ -72,9 +67,7 @@ FONT_TITLE   = ("Courier", 28, "bold")
 
 VAULT_FILE   = Path.home() / ".esk_cat_vault.enc"
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  BACKEND — PASSWORD ENGINE
-# ─────────────────────────────────────────────────────────────────────────────
+#backend pasword generator
 COMMON_PASSWORDS = {
     "password","123456","123456789","qwerty","abc123","password1","111111",
     "iloveyou","admin","letmein","monkey","dragon","master","sunshine",
@@ -163,9 +156,7 @@ def score_password(pw: str):
              SUCCESS)
     return score, msgs, color, ct
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  BACKEND — HIBP k-ANONYMITY CHECK
-# ─────────────────────────────────────────────────────────────────────────────
+#anonymity check
 def hibp_check(password: str):
     """Return (pwned: bool|None, count: int).  None = network error."""
     sha1   = hashlib.sha1(password.encode()).hexdigest().upper()
@@ -184,9 +175,7 @@ def hibp_check(password: str):
     except Exception:
         return None, 0
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  BACKEND — PHISHING HEURISTIC ENGINE  (15 checks)
-# ─────────────────────────────────────────────────────────────────────────────
+#phishing scan (backend)
 PHISH_KW = [
     "login","signin","sign-in","verify","secure","update","account","confirm",
     "banking","paypal","amazon","apple","microsoft","netflix","ebay",
@@ -339,9 +328,7 @@ def phishing_scan(url: str):
     out.append((0.05, f"[>]  Done at {datetime.now().strftime('%H:%M:%S')}", "info"))
     return out
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  BACKEND — DATA VAULT  (AES-256-GCM + PBKDF2-HMAC-SHA256)
-# ─────────────────────────────────────────────────────────────────────────────
+#backend - data vault (encoding)
 class VaultBackend:
     """
     Persistent encrypted credential vault.
@@ -416,9 +403,7 @@ class VaultBackend:
     def change_master(self, new_mp: str):
         self._mp = new_mp; self.save()
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  WIDGETS
-# ─────────────────────────────────────────────────────────────────────────────
+#widgets
 class GlowLabel(tk.Label):
     def __init__(self, master, pulse=False, **kw):
         super().__init__(master, **kw)
@@ -500,9 +485,7 @@ class TerminalBox(tk.Frame):
         self.text.config(state="disabled")
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  MAIN APP
-# ─────────────────────────────────────────────────────────────────────────────
+#main app
 class ESKCatApp(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -514,7 +497,7 @@ class ESKCatApp(tk.Tk):
         self._build_ui()
         self._show_home()
 
-    # ── SKELETON ──────────────────────────────────────────────────────────────
+    # SKELETON 
     def _build_ui(self):
         tb = tk.Frame(self, bg=BG_PANEL, height=48)
         tb.pack(fill="x"); tb.pack_propagate(False)
